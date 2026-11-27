@@ -32,12 +32,27 @@ nothing to install. Nothing is saved, and each visit starts from a clean stub.
 | P20 | K-means clustering *(numpy)* | Medium |
 | P21 | Best split for a decision tree node | Medium |
 | P22 | Linear SVM with hinge loss *(numpy)* | Medium |
+| P23 | Second-highest salary per department *(SQL)* | Easy |
+| P24 | Login streaks: consecutive days *(SQL)* | Medium |
+| P25 | Next-month retention by signup cohort *(SQL)* | Medium |
+| P26 | Running total and 7-day rolling average *(SQL)* | Medium |
+| P27 | Sessionization in SQL *(SQL)* | Medium |
+| P28 | Top 3 products by revenue per category *(SQL)* | Easy |
+| P29 | Funnel conversion: signup, activate, purchase *(SQL)* | Hard |
+| P30 | Deduplicate to the latest record per customer *(SQL)* | Easy |
+| P31 | Quarterly pivot with conditional aggregation *(SQL)* | Medium |
+| P32 | Customers with no orders in 2026 *(SQL)* | Easy |
 
 Pandas problems require pandas: the tests check that you return DataFrames. P16–P22
 are classic algorithms implemented with numpy, in a scikit-learn style API (`fit`,
 `predict`, ...), adapted from [MLfromscratch](https://github.com/rodferro/MLfromscratch).
 On the site, pandas and numpy load only when you open a problem that needs them (a few
 seconds the first time).
+
+SQL problems (P23–P32) run on SQLite. Locally, write your query in the `QUERY` string
+of the problem file; on the site, the editor shows plain SQL. The tests build small
+tables in an in-memory database and compare your result rows (and column names) with
+the expected ones.
 
 ## Layout
 

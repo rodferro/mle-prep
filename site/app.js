@@ -58,7 +58,7 @@
       "solutions/__init__.py": "",
       "tests/conftest.py": state.data.conftest,
       ["tests/" + p.test_file]: p.tests,
-      ["problems/" + p.module + ".py"]: state.editor.getValue(),
+      ["problems/" + p.module + ".py"]: userSource(p),
       ["solutions/" + p.module + ".py"]: p.solution,
     };
     state.runId += 1;
@@ -74,6 +74,21 @@
       useSolutions,
       packages: p.packages || [],
     });
+  }
+
+  // SQL problems are edited as raw SQL; the tests import QUERY from a Python module.
+  // JSON string syntax is valid Python string syntax, so JSON.stringify gives a safe literal.
+  function isSql(p) {
+    return p && p.language === "sql";
+  }
+
+  function starterCode(p) {
+    return isSql(p) ? p.sql_stub : p.stub;
+  }
+
+  function userSource(p) {
+    const code = state.editor.getValue();
+    return isSql(p) ? "QUERY = " + JSON.stringify(code) + "\n" : code;
   }
 
   // Start downloading a problem's extra packages (e.g. pandas) as soon as it's opened.
@@ -132,14 +147,16 @@
     $("p-meta").innerHTML = `<span class="diff-${p.difficulty}">${p.difficulty}</span> &nbsp; ` +
       p.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
     $("p-statement").textContent = p.statement;
-    $("solution").textContent = p.solution;
+    $("solution").textContent = isSql(p) ? p.sql_solution + "\n\n-- Notes --\n\n" + solutionNotes(p) : p.solution;
     $("solution-panel").hidden = true;
     $("toggle-solution").textContent = "Show solution";
     $("result-banner").hidden = true;
     $("output").textContent = "Press “Run tests” (or Ctrl/Cmd + Enter) to check your solution.";
     $("list-view").hidden = true;
     $("problem-view").hidden = false;
-    state.editor.setValue(p.stub);
+    state.editor.setOption("mode", isSql(p) ? "text/x-sqlite" : "python");
+    state.editor.setOption("indentUnit", isSql(p) ? 2 : 4);
+    state.editor.setValue(starterCode(p));
     preload(p);
     state.editor.clearHistory();
     state.editor.refresh();
@@ -157,6 +174,12 @@
       $("problem-view").hidden = true;
       $("list-view").hidden = false;
     }
+  }
+
+  // The docstring of a SQL solution file (its explanation), shown under the query.
+  function solutionNotes(p) {
+    const m = p.solution.match(/^"""([\s\S]*?)"""/);
+    return m ? m[1].trim() : "";
   }
 
   function escapeHtml(s) {
@@ -183,7 +206,7 @@
     $("run-reference").addEventListener("click", () => run(true));
     $("stop").addEventListener("click", stop);
     $("reset").addEventListener("click", () => {
-      if (state.current && confirmReset()) state.editor.setValue(state.current.stub);
+      if (state.current && confirmReset()) state.editor.setValue(starterCode(state.current));
     });
     $("toggle-solution").addEventListener("click", () => {
       const panel = $("solution-panel");

@@ -270,5 +270,155 @@
     "packages": [
       "numpy"
     ]
+  },
+  {
+    "id": "p23",
+    "module": "p23_second_highest_salary",
+    "title": "Second-highest salary per department",
+    "difficulty": "Easy",
+    "tags": [
+      "sql",
+      "window-functions",
+      "ranking"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p24",
+    "module": "p24_consecutive_days",
+    "title": "Login streaks: consecutive days",
+    "difficulty": "Medium",
+    "tags": [
+      "sql",
+      "gaps-and-islands",
+      "window-functions"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p25",
+    "module": "p25_monthly_retention",
+    "title": "Next-month retention by signup cohort",
+    "difficulty": "Medium",
+    "tags": [
+      "sql",
+      "dates",
+      "product-analytics"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p26",
+    "module": "p26_rolling_average",
+    "title": "Running total and 7-day rolling average",
+    "difficulty": "Medium",
+    "tags": [
+      "sql",
+      "window-frames",
+      "time-series"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p27",
+    "module": "p27_sessionization_sql",
+    "title": "Sessionization in SQL",
+    "difficulty": "Medium",
+    "tags": [
+      "sql",
+      "window-functions",
+      "time-series"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p28",
+    "module": "p28_top_n_per_group",
+    "title": "Top 3 products by revenue per category",
+    "difficulty": "Easy",
+    "tags": [
+      "sql",
+      "window-functions",
+      "ranking"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p29",
+    "module": "p29_funnel",
+    "title": "Funnel conversion: signup, activate, purchase",
+    "difficulty": "Hard",
+    "tags": [
+      "sql",
+      "funnels",
+      "product-analytics"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p30",
+    "module": "p30_latest_record",
+    "title": "Deduplicate to the latest record per customer",
+    "difficulty": "Easy",
+    "tags": [
+      "sql",
+      "window-functions",
+      "cdc"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p31",
+    "module": "p31_conditional_aggregation",
+    "title": "Quarterly pivot with conditional aggregation",
+    "difficulty": "Medium",
+    "tags": [
+      "sql",
+      "pivot",
+      "aggregation"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
+  },
+  {
+    "id": "p32",
+    "module": "p32_anti_join",
+    "title": "Customers with no orders in 2026",
+    "difficulty": "Easy",
+    "tags": [
+      "sql",
+      "joins",
+      "nulls"
+    ],
+    "language": "sql",
+    "packages": [
+      "sqlite3"
+    ]
   }
 ]

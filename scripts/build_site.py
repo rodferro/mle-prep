@@ -36,6 +36,18 @@ def stub_without_docstring(source: str) -> str:
     return source.lstrip("\n")
 
 
+def sql_query(source: str) -> str:
+    """The QUERY string assigned in a SQL problem file, with surrounding blank lines removed."""
+    for node in ast.parse(source).body:
+        if (
+            isinstance(node, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == "QUERY" for t in node.targets)
+            and isinstance(node.value, ast.Constant)
+        ):
+            return node.value.value.strip("\n") + "\n"
+    raise ValueError("SQL problem without a QUERY string")
+
+
 def build(base_url: str) -> list:
     catalog = json.loads(read(ROOT / "catalog.json"))
     conftest = read(ROOT / "tests" / "conftest.py")
@@ -43,12 +55,18 @@ def build(base_url: str) -> list:
     for item in catalog:
         mod = item["module"]
         problem_src = read(ROOT / "problems" / f"{mod}.py")
+        solution_src = read(ROOT / "solutions" / f"{mod}.py")
+        extra = {}
+        if item.get("language") == "sql":
+            # The editor shows raw SQL; the page wraps it back into QUERY = "..." to run.
+            extra = {"sql_stub": sql_query(problem_src), "sql_solution": sql_query(solution_src)}
         out.append(
             {
                 **item,
+                **extra,
                 "statement": docstring(problem_src),
                 "stub": stub_without_docstring(problem_src),
-                "solution": read(ROOT / "solutions" / f"{mod}.py"),
+                "solution": solution_src,
                 "test_file": f"test_{mod}.py",
                 "tests": read(ROOT / "tests" / f"test_{mod}.py"),
                 "url": f"{base_url}#{item['id']}",
@@ -81,7 +99,7 @@ def anki_lines(problems: list) -> str:
             html.escape(p["title"]),        # Title
             content,                        # Content
             p["difficulty"],                # Difficulty (Easy/Medium/Hard)
-            html.escape(p["stub"]),         # CodeSnippet (template wraps it in <pre>)
+            html.escape(p.get("sql_stub", p["stub"])),  # CodeSnippet (template wraps it in <pre>)
             html.escape(p["solution"]),     # Code
             " ".join(["mle-prep", *p["tags"]]),
         ]
